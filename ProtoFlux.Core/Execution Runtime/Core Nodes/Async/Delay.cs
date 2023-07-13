@@ -1,14 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
-    [Category("Flow")]
+    [NodeCategory("Flow")]
     [NodeName("Time Delay")]
     [NodeOverload("Core.Delay")]
     public abstract class DelayTime : AsyncActionFlowNode<ExecutionContext>
