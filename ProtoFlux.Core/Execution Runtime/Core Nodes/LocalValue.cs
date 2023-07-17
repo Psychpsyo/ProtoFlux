@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProtoFlux.Core;
+﻿using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
-    [NodeCategory("Storage")]
+    [NodeCategory("Variables/Local")]
     [NodeOverload("Core.Local")]
     public class LocalValue<T> : ValueFunctionNode<ExecutionContext, T>, IVariable<ExecutionContext, T>
         where T : unmanaged
@@ -24,7 +19,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         }
     }
 
-    [NodeCategory("Storage")]
+    [NodeCategory("Variables/Local")]
     [NodeOverload("Core.Local")]
     public class LocalObject<T> : ObjectFunctionNode<ExecutionContext, T>, IVariable<ExecutionContext, T>
     {

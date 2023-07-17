@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProtoFlux.Core;
+﻿using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
     public delegate void DisplayHandler<C, T>(T value, C context);
     public delegate void ImpulseDisplayHandler<C>(C context);
 
+    [NodeCategory("Core")]
     [NodeName("Display")]
     [NodeOverload("Core.Display")]
     public class ExternalValueDisplay<C, T> : VoidNode<C>, IExecutionChangeListener<C>
@@ -29,6 +25,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         }
     }
 
+    [NodeCategory("Core")]
     [NodeName("Display")]
     [NodeOverload("Core.Display")]
     public class ExternalObjectDisplay<C, T> : VoidNode<C>, IExecutionChangeListener<C>
@@ -47,6 +44,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         }
     }
 
+    [NodeCategory("Core")]
     [NodeName("Pulse Display")]
     public class ExternalImpulseDisplay<C> : ActionNode<C>
         where C : ExecutionContext

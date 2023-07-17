@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProtoFlux.Core;
+﻿using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
+    [NodeCategory("Core")]
     [NodeOverload("Core.Constant")]
     public class ValueConstant<T> : ValueFunctionNode<ExecutionContext, T>
         where T : unmanaged
@@ -16,6 +12,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override T Compute(ExecutionContext context) => Value;
     }
 
+    [NodeCategory("Core")]
     [NodeOverload("Core.Constant")]
     public class ObjectConstant<T> : ObjectFunctionNode<ExecutionContext, T>
     {

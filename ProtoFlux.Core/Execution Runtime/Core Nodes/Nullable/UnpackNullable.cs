@@ -1,14 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProtoFlux.Core;
+﻿using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
-    [NodeCategory("Operators")]
+    [NodeCategory("Operators/Packing")]
     [NodeName("Unpack Nullable")]
     [NodeOverload("Core.UnpackNullable")]
     public class UnpackNullable<T> : VoidNode<ExecutionContext>

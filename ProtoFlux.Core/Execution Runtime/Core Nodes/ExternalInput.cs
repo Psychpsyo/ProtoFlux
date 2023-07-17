@@ -7,6 +7,7 @@ using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
+    [NodeCategory("Core")]
     [NodeName("Input")]
     [ChangeSource]
     [NodeOverload("Core.Input")]
@@ -42,6 +43,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override T Compute(C context) => Value;
     }
 
+    [NodeCategory("Core")]
     [NodeName("Input")]
     [ChangeSource]
     [NodeOverload("Core.Input")]
@@ -76,6 +78,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override T Compute(C context) => Value;
     }
 
+    [NodeCategory("Core")]
     [NodeName("Call")]
     public class ExternalCall<C> : VoidNode<C>
         where C : ExecutionContext
@@ -85,6 +88,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         public void Execute(C context) => Target.Execute(context);
     }
 
+    [NodeCategory("Core")]
     [NodeName("Async Call")]
     public class ExternalAsyncCall<C> : VoidNode<C>
         where C : ExecutionContext

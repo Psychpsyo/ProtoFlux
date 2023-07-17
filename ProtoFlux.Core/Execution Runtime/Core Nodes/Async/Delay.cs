@@ -27,7 +27,8 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
             await delayTask;
         }
     }
-    
+
+    [NodeName("Delay")]
     public class DelayTimeSpan : DelayTime
     {
         public ValueInput<TimeSpan> Duration;
@@ -35,6 +36,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override TimeSpan GetDuration(ExecutionContext context) => Duration.Evaluate(context);
     }
 
+    [NodeName("Delay")]
     public class DelaySecondsInt : DelayTime
     {
         public ValueInput<int> Duration;
@@ -42,6 +44,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
     }
 
+    [NodeName("Delay")]
     public class DelaySecondsFloat : DelayTime
     {
         public ValueInput<float> Duration;
@@ -49,6 +52,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
     }
 
+    [NodeName("Delay")]
     public class DelaySecondsDouble : DelayTime
     {
         public ValueInput<double> Duration;

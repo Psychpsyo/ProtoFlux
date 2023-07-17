@@ -7,8 +7,8 @@ using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
-    [NodeCategory("Storage")]
-    [NodeName("Global Write")]
+    [NodeCategory("Core")]
+    [NodeName("Write Global")]
     [NodeOverload("Core.WriteGlobal")]
     public class WriteValueToGlobal<C, T> : ActionNode<C>
         where C : ExecutionContext
@@ -32,8 +32,8 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
         void OnGlobalChanged(T value, C context) {  }
     }
 
-    [NodeCategory("Storage")]
-    [NodeName("Global Write")]
+    [NodeCategory("Core")]
+    [NodeName("Write Global")]
     [NodeOverload("Core.WriteGlobal")]
     public class WriteObjectToGlobal<C, T> : ActionNode<C>
         where C : ExecutionContext

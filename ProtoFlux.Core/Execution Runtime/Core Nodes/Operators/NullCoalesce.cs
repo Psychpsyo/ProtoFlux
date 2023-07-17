@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProtoFlux.Core;
+﻿using ProtoFlux.Core;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes
 {
@@ -37,7 +32,7 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
 
         protected override T Compute(ExecutionContext context)
         {
-            for(int i = 0; i < Operands.Count; i++)
+            for (int i = 0; i < Operands.Count; i++)
             {
                 var o = Operands.Evaluate(i, context);
 
