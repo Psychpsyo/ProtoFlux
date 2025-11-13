@@ -8,5 +8,6 @@ jobs:
     uses: Yellow-Dog-Man/composite-actions-templates/.github/workflows/generic-dotnet-build.yml@main
     with:
       dotnet_project: '.'
+      dotnet_version: '10.0.x'
       artifact_name: 'protoflux-bin'
       dotnet_build_path: '**/bin/Release/**/*.dll'
