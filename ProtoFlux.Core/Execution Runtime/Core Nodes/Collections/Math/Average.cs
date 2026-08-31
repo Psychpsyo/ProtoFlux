@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ProtoFlux.Runtimes.Execution.Nodes.Collections.Math
 {
-    [NodeCategory("Collections/Average")]
+    [NodeCategory("Collections/Math")]
     [NodeName("Avg")]
     [NodeOverload("Core.Collections.Math.Avg")]
     public class Avg<TCollection, TValue> : ValueFunctionNode<ExecutionContext, TValue>
