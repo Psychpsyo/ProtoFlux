@@ -133,6 +133,10 @@ namespace ProtoFlux.Core
 
                 foreach (var constraint in constraints)
                 {
+                    // We can ignore this constraint, because it's specifically handled above already
+                    if (constraint == typeof(ValueType))
+                        continue;
+
                     if (!SatisfiesConstraint(constraint, target))
                         return false;
                 }
