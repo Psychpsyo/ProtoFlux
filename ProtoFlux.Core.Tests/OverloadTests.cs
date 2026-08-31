@@ -8,6 +8,7 @@ using System.IO.Pipes;
 using ProtoFlux.Runtimes.Execution.Nodes.Casts;
 using System.Collections;
 using ProtoFlux.Runtimes.Execution.Nodes.Collections;
+using ProtoFlux.Runtimes.Execution.Nodes.Collections.Math;
 
 namespace ProtoFlux.Core.Tests
 {
@@ -961,10 +962,31 @@ namespace ProtoFlux.Core.Tests
 
             Assert.AreNotEqual(null, overload);
 
-            var countUntyped = overload.GetSwappedNode(getNode);
+            var getUntyped = overload.GetSwappedNode(getNode);
 
             // This cannot overload to the GetAtValue, because the ManagedStruct violates the unmanaged constraint
-            Assert.AreEqual(typeof(GetAtObject<IList<ManagedStruct>, ManagedStruct>), countUntyped.GetType());
+            Assert.AreEqual(typeof(GetAtObject<IList<ManagedStruct>, ManagedStruct>), getUntyped.GetType());
+        }
+
+        [TestMethod]
+        public void OverloadUnmanagedWithInterface()
+        {
+            var group = new NodeGroup("Group");
+            var runtime = group.AddRuntime<ExecutionRuntime<ExecutionContext>>();
+
+            var inputCollection = runtime.AddNode<ObjectConstant<List<float>>>();
+            var sumNode = runtime.AddNode<Sum<IList<int>, int>>();
+
+            runtime.AddExport(sumNode);
+
+            var overload = runtime.ConnectInput(sumNode, nameof(sumNode.Collection), inputCollection).overload;
+
+            Assert.AreNotEqual(null, overload);
+
+            var sumUntyped = overload.GetSwappedNode(sumNode);
+
+            // This cannot overload to the GetAtValue, because the ManagedStruct violates the unmanaged constraint
+            Assert.AreEqual(typeof(Sum<List<float>, float>), sumUntyped.GetType());
         }
     }
 }
