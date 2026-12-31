@@ -2,6 +2,7 @@ using ProtoFlux.Runtimes.Execution;
 using ProtoFlux.Runtimes.Execution.Nodes;
 using ExecutionContext = ProtoFlux.Runtimes.Execution.ExecutionContext;
 using ProtoFlux.Core.TestNodes;
+using System.Collections.Concurrent;
 
 namespace ProtoFlux.Core.Tests
 {
@@ -104,26 +105,26 @@ namespace ProtoFlux.Core.Tests
             delayWithValue.Duration.Source = timeSpan;
             delayWithValue.Value.Source = valueInput;
 
-            List<int> outValues = [];
+            ConcurrentBag<int> outValues = [];
 
-            eval.OnTriggered += async (value) => outValues.Add(value);
+            eval.OnTriggered += (value) => outValues.Add(value);
             eval.Value.Source = delayWithValue.DelayedValue;
 
             Assert.IsNull(runtime.ValidateImpulseConnections());
 
             runtime.Rebuild();
 
-            var impulses = new List<Task>();
+            var impulseTasks = new List<Task>();
             var contexts = new List<ExecutionContext>();
-            const int numberOfImpulses = 10;
+            const int numberOfImpulses = 100;
             for (var i = 0; i < numberOfImpulses; i++)
             {
                 var context = new ExecutionContext();
                 runtime.BeginStackFrame(context);
                 valueInput.Value = i;
-                impulses.Add(runtime.ExecuteAsyncImpulseImport(0, context));
+                impulseTasks.Add(runtime.ExecuteAsyncImpulseImport(0, context));
             }
-            foreach (Task task in impulses)
+            foreach (Task task in impulseTasks)
             {
                 await task;
             }
