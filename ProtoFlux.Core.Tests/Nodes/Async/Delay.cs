@@ -1,7 +1,8 @@
+using ProtoFlux.Core.TestNodes;
 using ProtoFlux.Runtimes.Execution;
 using ProtoFlux.Runtimes.Execution.Nodes;
+
 using ExecutionContext = ProtoFlux.Runtimes.Execution.ExecutionContext;
-using ProtoFlux.Core.TestNodes;
 
 namespace ProtoFlux.Core.Tests
 {
@@ -85,6 +86,55 @@ namespace ProtoFlux.Core.Tests
                 Assert.IsTrue(triggerImpulseTriggered, "OnTriggered should always run.");
                 runtime.EndStackFrame(context);
             }
+        }
+
+        [TestMethod]
+        [DataRow(1)]
+        [DataRow(10)]
+        [DataRow(100)]
+        [DataRow(1000)]
+        [DataRow(10000)]
+        [DataRow(100000)]
+        [DataRow(1000000)]
+        [DataRow(10000000)]
+        public async Task ExcessiveDelayCallsOnTriggered(int totalDays)
+        {
+            TimeSpan delayTimeSpan = TimeSpan.FromDays(totalDays);
+
+            var group = new NodeGroup("Test");
+            var runtime = group.AddRuntime<ExecutionRuntime<ExecutionContext>>();
+
+            var timeSpan = runtime.AddValueConstant(delayTimeSpan);
+            var delay = runtime.AddNode<DelayTimeSpan>();
+            var asyncNode = runtime.AddNode<TestAsyncImpulseNode>();
+            var triggerAsyncNode = runtime.AddNode<TestAsyncImpulseNode>();
+
+            runtime.AddAsyncImpulseImport(delay);
+
+            bool delayImpulseTriggered = false;
+            bool triggerImpulseTriggered = false;
+
+            asyncNode.OnTriggered = async () => delayImpulseTriggered = true;
+            triggerAsyncNode.OnTriggered += async () => triggerImpulseTriggered = true;
+
+            delay.Next.Target = asyncNode;
+            delay.OnTriggered.Target = triggerAsyncNode;
+            delay.Duration.Source = timeSpan;
+
+            Assert.IsNull(runtime.ValidateImpulseConnections());
+
+            runtime.Rebuild();
+
+            var context = new ExecutionContext();
+
+            runtime.BeginStackFrame(context);
+            var task = runtime.ExecuteAsyncImpulseImport(0, context);
+            await Task.WhenAny(
+                Task.Delay(TimeSpan.FromMilliseconds(50)),
+                task);
+            Assert.IsTrue(triggerImpulseTriggered, "OnTriggered should always run.");
+            Assert.IsFalse(delayImpulseTriggered, "Excessive delay should not have triggered the next node.");
+            Assert.IsFalse(task.IsCompleted, "Excessive delay Task should not have completed.");
         }
 
         [TestMethod]
