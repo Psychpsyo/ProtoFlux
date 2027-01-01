@@ -89,6 +89,75 @@ namespace ProtoFlux.Core.Tests
         }
 
         [TestMethod]
+        public async Task NanDelay()
+        {
+            var group = new NodeGroup("Test");
+            var runtime = group.AddRuntime<ExecutionRuntime<ExecutionContext>>();
+
+            var nanInputFloat = runtime.AddValueConstant(float.NaN);
+            var nanInputDouble = runtime.AddValueConstant(double.NaN);
+            var asyncNode = runtime.AddNode<TestAsyncImpulseNode>();
+            var triggerAsyncNode = runtime.AddNode<TestAsyncImpulseNode>();
+
+            var delaySecondsFloat = runtime.AddNode<DelaySecondsFloat>();
+            delaySecondsFloat.Next.Target = asyncNode;
+            delaySecondsFloat.OnTriggered.Target = triggerAsyncNode;
+            delaySecondsFloat.Duration.Source = nanInputFloat;
+            runtime.AddAsyncImpulseImport(delaySecondsFloat);
+
+            var delaySecondsDouble = runtime.AddNode<DelaySecondsDouble>();
+            delaySecondsDouble.Next.Target = asyncNode;
+            delaySecondsDouble.OnTriggered.Target = triggerAsyncNode;
+            delaySecondsDouble.Duration.Source = nanInputDouble;
+            runtime.AddAsyncImpulseImport(delaySecondsDouble);
+
+            var delayWithValueSecondsFloat = runtime.AddNode<DelayWithValueSecondsFloat<bool>>();
+            delayWithValueSecondsFloat.Next.Target = asyncNode;
+            delayWithValueSecondsFloat.OnTriggered.Target = triggerAsyncNode;
+            delayWithValueSecondsFloat.Duration.Source = nanInputFloat;
+            runtime.AddAsyncImpulseImport(delayWithValueSecondsFloat);
+
+            var delayWithValueSecondsDouble = runtime.AddNode<DelayWithValueSecondsDouble<bool>>();
+            delayWithValueSecondsDouble.Next.Target = asyncNode;
+            delayWithValueSecondsDouble.OnTriggered.Target = triggerAsyncNode;
+            delayWithValueSecondsDouble.Duration.Source = nanInputDouble;
+            runtime.AddAsyncImpulseImport(delayWithValueSecondsDouble);
+
+            var delayWithObjectSecondsFloat = runtime.AddNode<DelayWithObjectSecondsFloat<object>>();
+            delayWithObjectSecondsFloat.Next.Target = asyncNode;
+            delayWithObjectSecondsFloat.OnTriggered.Target = triggerAsyncNode;
+            delayWithObjectSecondsFloat.Duration.Source = nanInputFloat;
+            runtime.AddAsyncImpulseImport(delayWithObjectSecondsFloat);
+
+            var delayWithObjectSecondsDouble = runtime.AddNode<DelayWithObjectSecondsDouble<object>>();
+            delayWithObjectSecondsDouble.Next.Target = asyncNode;
+            delayWithObjectSecondsDouble.OnTriggered.Target = triggerAsyncNode;
+            delayWithObjectSecondsDouble.Duration.Source = nanInputDouble;
+            runtime.AddAsyncImpulseImport(delayWithObjectSecondsDouble);
+
+            for (var impulseImportIndex = 0; impulseImportIndex < runtime.ImpulseImportsCount; impulseImportIndex++)
+            {
+                bool delayImpulseTriggered = false;
+                bool triggerImpulseTriggered = false;
+
+                asyncNode.OnTriggered = async () => delayImpulseTriggered = true;
+                triggerAsyncNode.OnTriggered += async () => triggerImpulseTriggered = true;
+
+                Assert.IsNull(runtime.ValidateImpulseConnections());
+
+                runtime.Rebuild();
+
+                var context = new ExecutionContext();
+
+                runtime.BeginStackFrame(context);
+                var task = runtime.ExecuteAsyncImpulseImport(impulseImportIndex, context);
+                Assert.IsTrue(delayImpulseTriggered, "Delays for NaN seconds should behave as 0.");
+                Assert.IsTrue(triggerImpulseTriggered, "OnTriggered should always run.");
+                runtime.EndStackFrame(context);
+            }
+        }
+
+        [TestMethod]
         [DataRow(1)]
         [DataRow(10)]
         [DataRow(100)]

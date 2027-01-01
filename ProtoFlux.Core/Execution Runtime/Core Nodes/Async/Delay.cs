@@ -98,7 +98,12 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
     {
         public ValueInput<float> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (float.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 
     [NodeName("Delay")]
@@ -106,7 +111,12 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
     {
         public ValueInput<double> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (double.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 
     [NodeName("Time Delay with Data")]
@@ -144,7 +154,12 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
     {
         public ValueInput<float> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (float.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 
     public class DelayWithValueSecondsDouble<T> : DelayTimeWithValue<T>
@@ -152,7 +167,12 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
     {
         public ValueInput<double> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (double.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 
     [NodeName("Time Delay with Data")]
@@ -186,13 +206,23 @@ namespace ProtoFlux.Runtimes.Execution.Nodes
     {
         public ValueInput<float> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (float.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 
     public class DelayWithObjectSecondsDouble<T> : DelayTimeWithObject<T>
     {
         public ValueInput<double> Duration;
 
-        protected override TimeSpan GetDuration(ExecutionContext context) => TimeSpan.FromSeconds(Duration.Evaluate(context));
+        protected override TimeSpan GetDuration(ExecutionContext context)
+        {
+            var duration = Duration.Evaluate(context);
+            if (double.IsNaN(duration)) return TimeSpan.Zero;
+            return TimeSpan.FromSeconds(duration);
+        }
     }
 }
