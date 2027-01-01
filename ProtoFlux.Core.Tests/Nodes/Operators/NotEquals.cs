@@ -109,5 +109,67 @@ namespace ProtoFlux.Core.Tests
 
             Assert.IsTrue(result, "an object should not equal null");
         }
+
+        [TestMethod]
+        public void FloatNanComparison()
+        {
+            var group = new NodeGroup("Group");
+            var runtime = group.AddRuntime<ExecutionRuntime<ExecutionContext>>();
+
+            var a = runtime.AddValueImport<float>();
+            var b = runtime.AddValueImport<float>();
+
+			var equals = runtime.AddNode<ValueNotEquals<float>>();
+
+            equals.A.Source = a;
+            equals.B.Source = b;
+
+            runtime.AddExport(equals);
+
+            runtime.Rebuild();
+
+            var context = new ExecutionContext();
+
+            runtime.BeginStackFrame(context);
+            runtime.SetValueImport<float>(a, float.NaN, context);
+            runtime.SetValueImport<float>(b, float.NaN, context);
+            runtime.RunEvaluation(context);
+            runtime.EndStackFrame(context);
+
+            var result = context.Values.Pop<bool>();
+
+            Assert.IsTrue(result, "NaN should not equal NaN");
+        }
+
+        [TestMethod]
+        public void DoubleNanComparison()
+        {
+            var group = new NodeGroup("Group");
+            var runtime = group.AddRuntime<ExecutionRuntime<ExecutionContext>>();
+
+            var a = runtime.AddValueImport<double>();
+            var b = runtime.AddValueImport<double>();
+
+			var equals = runtime.AddNode<ValueNotEquals<double>>();
+
+            equals.A.Source = a;
+            equals.B.Source = b;
+
+            runtime.AddExport(equals);
+
+            runtime.Rebuild();
+
+            var context = new ExecutionContext();
+
+            runtime.BeginStackFrame(context);
+            runtime.SetValueImport<double>(a, double.NaN, context);
+            runtime.SetValueImport<double>(b, double.NaN, context);
+            runtime.RunEvaluation(context);
+            runtime.EndStackFrame(context);
+
+            var result = context.Values.Pop<bool>();
+
+            Assert.IsTrue(result, "NaN should not equal NaN");
+        }
     }
 }
